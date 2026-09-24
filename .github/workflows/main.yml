@@ -32,7 +32,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.13"
+          gradle-version: "9.3.1"
 
       - name: Build Release APK
         run: gradle assembleRelease --no-daemon
@@ -45,7 +45,6 @@ jobs:
 
           if [ -z "$APK" ]; then
             echo "ERROR: Release APK was not found."
-            echo "Contents of build directory:"
             find app/build/outputs -type f 2>/dev/null || true
             exit 1
           fi
