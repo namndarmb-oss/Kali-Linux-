@@ -1,14 +1,21 @@
-name: Build Android APK
+name: Build Android APK and Upload to Release
 
 on:
   push:
-    branches:
-      - "**"
-  pull_request:
+    tags:
+      - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (example: v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
 
 jobs:
-  build-apk:
+  build-release:
     runs-on: ubuntu-latest
 
     steps:
@@ -25,13 +32,39 @@ jobs:
       - name: Grant execute permission to Gradle
         run: chmod +x ./gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+      - name: Build Release APK
+        run: ./gradlew assembleRelease
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Find APK
+        id: apk
+        shell: bash
+        run: |
+          APK=$(find app/build/outputs/apk/release -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "No release APK found."
+            exit 1
+          fi
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Set release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rename APK
+        shell: bash
+        run: |
+          cp "${{ steps.apk.outputs.apk }}" "Kali-Linux-${{ steps.tag.outputs.tag }}.apk"
+
+      - name: Create GitHub Release and upload APK
+        uses: softprops/action-gh-release@v2
         with:
-          name: android-debug-apk
-          path: |
-            app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: Kali Linux ${{ steps.tag.outputs.tag }}
+          generate_release_notes: true
+          files: Kali-Linux-${{ steps.tag.outputs.tag }}.apk
