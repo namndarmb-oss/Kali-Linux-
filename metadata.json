@@ -1,0 +1,6 @@
+{
+  "name": "Kali Linux Mobile",
+  "description": "The ultimate Kali Linux cybersecurity and penetration testing suite on Android with interactive terminal, tool arsenal, live network scanner, cryptography suite, and NetHunter guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
