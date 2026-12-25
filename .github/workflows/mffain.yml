@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: 'Type DELETE namndarmb-oss/Kali-Linux-'
+        description: "Type DELETE namndarmb-oss/Kali-Linux-"
         required: true
         type: string
 
@@ -14,46 +14,68 @@ permissions:
 
 jobs:
   clear:
+    name: Delete Repository Contents
     runs-on: ubuntu-latest
 
     steps:
-      - name: Verify repository and confirmation
+      - name: Verify confirmation
         shell: bash
         env:
-          CONFIRMATION: ${{ inputs.confirmation }}
+          CONFIRMATION: ${{ github.event.inputs.confirmation }}
           TARGET_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
         run: |
+          set -e
+
           if [ "$TARGET_REPO" != "namndarmb-oss/Kali-Linux-" ]; then
-            echo "Wrong repository!"
+            echo "ERROR: Wrong repository."
+            exit 1
+          fi
+
+          if [ "$BRANCH" != "main" ]; then
+            echo "ERROR: Only the main branch is allowed."
             exit 1
           fi
 
           if [ "$CONFIRMATION" != "DELETE namndarmb-oss/Kali-Linux-" ]; then
-            echo "Confirmation failed!"
+            echo "ERROR: Confirmation failed."
             exit 1
           fi
+
+          echo "Confirmation successful."
 
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
+          persist-credentials: true
 
       - name: Delete all tracked files
         shell: bash
         run: |
+          set -e
+
           git ls-files -z | xargs -0 -r git rm -f --
 
-      - name: Commit deletion
+          echo "All tracked files have been staged for deletion."
+
+      - name: Commit and push
         shell: bash
         run: |
+          set -e
+
           if git diff --cached --quiet; then
             echo "Repository is already empty."
             exit 0
           fi
 
           git config user.name "GitHub Actions"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
           git commit -m "Clear repository contents"
 
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin HEAD:main
+
+          echo "Repository contents cleared successfully."
