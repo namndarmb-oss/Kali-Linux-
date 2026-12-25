@@ -1,0 +1,28 @@
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#f3f6ff;background:#050d1c;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#123b70 0,#07152b 35%,#050d1c 75%);min-height:100vh}
+.shell{max-width:1180px;margin:auto;padding:26px 22px 50px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d3557;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;width:48px;height:48px;border:2px solid #e9b94e;border-radius:14px;color:#ffd66b;font-weight:900;font-size:20px;box-shadow:0 0 25px #d99b3b44}
+.brand b{display:block;color:#ffd66b;font-size:20px}.brand small,.muted,footer{color:#9eacc4}.brand small{font-size:11px;letter-spacing:2px}.network{font-size:11px;color:#7ce3c1;border:1px solid #276b60;border-radius:20px;padding:8px 12px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:70px 0 45px}.eyebrow{color:#ffd66b;letter-spacing:3px;font-size:12px}h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:12px 0}h2{font-size:27px}.muted{line-height:1.6}.actions{display:flex;gap:12px;margin-top:25px}
+button{background:linear-gradient(120deg,#e9b94e,#ffdf86);border:0;border-radius:10px;padding:12px 18px;color:#101827;font-weight:800;cursor:pointer}.secondary{background:#132846;color:#dce8ff;border:1px solid #31517b}
+.balance{background:linear-gradient(145deg,#102b50,#09182f);border:1px solid #315a89;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0007}.balance small{color:#9eacc4;letter-spacing:2px}.balance strong{display:block;font-size:46px;margin:18px 0;color:#ffd66b}.balance p{color:#9eacc4}.line{height:4px;border-radius:4px;background:linear-gradient(90deg,#0bd5ff,#d9a83e);margin-top:35px}
+nav{display:flex;gap:8px;overflow:auto;border-bottom:1px solid #1d3557;padding-bottom:14px}nav button{white-space:nowrap;background:#0d203b;color:#c6d5ed;border:1px solid #203b5d}nav .selected{background:#d9a83e;color:#101827}
+.panel{padding-top:25px}.notice{padding:14px;border:1px solid #80652d;background:#352b16;color:#ffe3a0;border-radius:12px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}article{background:#0b1b33;border:1px solid #1c3c62;border-radius:15px;padding:18px}article h3{margin:12px 0 6px;color:#f5d27d}article p{font-size:13px;color:#a9b8d0;min-height:40px}article small{color:#e6b94f}.dot{display:block;width:9px;height:9px;border-radius:50%;background:#16c8ed;box-shadow:0 0 12px #16c8ed}footer{font-size:12px;margin-top:40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:45px 0 30px}.grid{grid-template-columns:repeat(2,1fr)}.network{font-size:9px}}
+@media(max-width:420px){.shell{padding:18px 14px}.grid{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
+
+.marketbox{background:#0b1b33;border:1px solid #31517b;border-radius:16px;padding:18px;margin:20px 0}
+.marketform{display:grid;grid-template-columns:130px minmax(180px,1fr) auto;gap:10px}
+.marketform input{min-width:0;background:#061226;border:1px solid #345477;border-radius:9px;padding:12px;color:#fff}
+.marketresult{margin-top:18px;border-top:1px solid #294260;padding-top:12px;overflow-wrap:anywhere}
+.marketresult p{color:#b6c5dc;font-size:13px}.marketresult a{color:#78dfff}.error{color:#ff9e9e}
+@media(max-width:700px){.marketform{grid-template-columns:1fr}}
+
+.vault{max-width:760px;background:#0b1b33;border:1px solid #31517b;border-radius:16px;padding:20px;margin:18px 0}
+.vault label{display:block;color:#dce8ff;font-size:13px;margin:14px 0}
+.vault input,.vault textarea{display:block;width:100%;margin-top:7px;background:#061226;border:1px solid #345477;border-radius:9px;padding:12px;color:#fff;font:inherit}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.words div,.address{background:#07152b;border:1px solid #29496d;border-radius:8px;padding:10px;color:#f5d27d;overflow-wrap:anywhere}
+.words b{color:#8fa6c4;margin-right:5px}.danger{border-color:#9a6c28;background:#3a2b12;color:#ffe5ad}
+.vault button{margin:8px 8px 0 0}.error{color:#ffb1b1}
+@media(max-width:600px){.words{grid-template-columns:repeat(2,1fr)}}
