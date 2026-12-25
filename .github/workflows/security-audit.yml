@@ -1,0 +1,32 @@
+name: Dependency Security and SBOM
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies and create lockfile
+        working-directory: web
+        run: npm install --package-lock-only && npm ci
+      - name: Run npm vulnerability audit
+        working-directory: web
+        run: npm audit --audit-level=high
+      - name: Generate CycloneDX-compatible npm SBOM
+        working-directory: web
+        run: npm sbom --sbom-format=cyclonedx > ../mqwallet-web-sbom.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mqwallet-security-reports
+          path: mqwallet-web-sbom.json
+          if-no-files-found: ignore
