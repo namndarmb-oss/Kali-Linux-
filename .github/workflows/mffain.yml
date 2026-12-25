@@ -1,0 +1,59 @@
+
+name: Clear Repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type DELETE namndarmb-oss/Kali-Linux-'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify repository and confirmation
+        shell: bash
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          if [ "$TARGET_REPO" != "namndarmb-oss/Kali-Linux-" ]; then
+            echo "Wrong repository!"
+            exit 1
+          fi
+
+          if [ "$CONFIRMATION" != "DELETE namndarmb-oss/Kali-Linux-" ]; then
+            echo "Confirmation failed!"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Delete all tracked files
+        shell: bash
+        run: |
+          git ls-files -z | xargs -0 -r git rm -f --
+
+      - name: Commit deletion
+        shell: bash
+        run: |
+          if git diff --cached --quiet; then
+            echo "Repository is already empty."
+            exit 0
+          fi
+
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git commit -m "Clear repository contents"
+
+          git push origin "HEAD:${GITHUB_REF_NAME}"
